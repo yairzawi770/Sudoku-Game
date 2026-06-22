@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>משחק פוקימון - 5 שלבים</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-header">
+            <h1>⚡ משחק פוקימון 5 שלבים ⚡</h1>
+            <div class="stats-bar">
+                <div class="stat">🎯 שלב: <span id="levelDisplay">1</span>/5</div>
+                <div class="stat">👤 שחקן: <span id="playerName">אתה</span></div>
+                <div class="stat">⭐ ניצחונות: <span id="wins">0</span></div>
+                <div class="stat">🏆 פוקימון תפוסים: <span id="caught">0</span>/5</div>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <div class="welcome-box">
+                <h2>🎮 ברוכים הבאים למשחק הפוקימון!</h2>
+                <p>משחק קרבות תור-אחר-תור עם 5 פוקימון ו-5 שלבים</p>
+                <input type="text" id="playerNameInput" placeholder="הכנס את שמך" value="אתה">
+                <button class="btn-primary" onclick="startGame()">🎮 התחל משחק</button>
+                <div class="pokemon-preview">
+                    <p><strong>5 הפוקימון במשחק:</strong></p>
+                    <ul>
+                        <li>⚡ <strong>חשמלביב</strong> - פוקימון חשמל מהיר</li>
+                        <li>🔥 <strong>אשמנדר</strong> - פוקימון אש חזק</li>
+                        <li>💧 <strong>צבילוני</strong> - פוקימון מים מגן</li>
+                        <li>🌿 <strong>בולבדור</strong> - פוקימון צמח מאוזן</li>
+                        <li>🐉 <strong>דרגי</strong> - פוקימון דרקון אגדי</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Battle Screen -->
+        <div id="battleScreen" class="screen">
+            <div class="battle-arena">
+                <!-- Enemy -->
+                <div class="pokemon-side enemy-side">
+                    <div class="pokemon-display">
+                        <div id="enemyEmoji" class="emoji">⚡</div>
+                    </div>
+                    <div class="pokemon-info">
+                        <h3 id="enemyName">חשמלביב</h3>
+                        <div class="hp-bar">
+                            <div id="enemyHPBar" class="hp-fill" style="width: 100%"></div>
+                        </div>
+                        <p id="enemyHP">HP: 100/100</p>
+                        <p id="enemyLevel">Level: 1</p>
+                    </div>
+                </div>
+
+                <!-- Battle Log -->
+                <div class="battle-log">
+                    <div id="battleMessages" class="messages">
+                        <p class="log-entry">קרב מתחיל...</p>
+                    </div>
+                </div>
+
+                <!-- Player -->
+                <div class="pokemon-side player-side">
+                    <div class="pokemon-display">
+                        <div id="playerEmoji" class="emoji">🔥</div>
+                    </div>
+                    <div class="pokemon-info">
+                        <h3 id="playerPokemonName">אשמנדר</h3>
+                        <div class="hp-bar">
+                            <div id="playerHPBar" class="hp-fill" style="width: 100%"></div>
+                        </div>
+                        <p id="playerHP">HP: 100/100</p>
+                        <p id="playerLevel">Level: 1</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn-action" onclick="playerAttack()">⚔️ התקפה</button>
+                <button class="btn-action" onclick="playerSpecial()">💫 התקפה מיוחדת</button>
+                <button class="btn-action" onclick="playerDefend()">🛡️ הגנה</button>
+                <button class="btn-action" onclick="playerCatch()">🔴 תפיסה</button>
+            </div>
+        </div>
+
+        <!-- Level Complete Screen -->
+        <div id="levelCompleteScreen" class="screen">
+            <div class="result-box">
+                <h2 id="resultTitle">🎉 ניצחת את השלב!</h2>
+                <p id="resultMessage"></p>
+                <div id="rewardInfo" class="reward-info">
+                    <p id="expGain"></p>
+                    <p id="levelUp"></p>
+                    <p id="caughtInfo"></p>
+                </div>
+                <button class="btn-primary" onclick="nextLevel()">➡️ לשלב הבא</button>
+                <button class="btn-secondary" onclick="goToStart()">🏠 חזור לתחילה</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="screen">
+            <div class="result-box">
+                <h2>💔 הפרעת!</h2>
+                <p id="gameOverMessage"></p>
+                <div class="final-stats">
+                    <p>שלבים שהשלמת: <span id="finalLevel">0</span>/5</p>
+                    <p>ניצחונות: <span id="finalWins">0</span></p>
+                    <p>פוקימון תפוסים: <span id="finalCaught">0</span>/5</p>
+                </div>
+                <button class="btn-primary" onclick="goToStart()">🔄 שחק שוב</button>
+            </div>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victoryScreen" class="screen">
+            <div class="result-box">
+                <h2>🏆 ניצחת בכל 5 השלבים!</h2>
+                <p>מזל טוב! הצלחת להביס את כל הפוקימון וללכוד 5 פוקימון שונים!</p>
+                <div class="final-stats">
+                    <p>סך הניצחונות: <span id="totalWins">0</span></p>
+                    <p>פוקימון תפוסים: <span id="totalCaught">0</span>/5</p>
+                </div>
+                <button class="btn-primary" onclick="goToStart()">🔄 שחק שוב</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
