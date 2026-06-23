@@ -1,0 +1,25 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: sudoku-game
+  labels:
+    app: sudoku-game
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: sudoku-game
+  labels:
+    app: sudoku-game
+spec:
+  source:
+    type: Binary
+    binary: {}
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Dockerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: sudoku-game:latest

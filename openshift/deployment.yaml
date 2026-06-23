@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sudoku-game
+  labels:
+    app: sudoku-game
+  annotations:
+    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"sudoku-game:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"sudoku-game\")].image"}]'
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sudoku-game
+  template:
+    metadata:
+      labels:
+        app: sudoku-game
+    spec:
+      containers:
+        - name: sudoku-game
+          image: sudoku-game:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sudoku-game
+  labels:
+    app: sudoku-game
+spec:
+  selector:
+    app: sudoku-game
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: sudoku-game
+  labels:
+    app: sudoku-game
+spec:
+  to:
+    kind: Service
+    name: sudoku-game
+  port:
+    targetPort: http
+  tls:
+    termination: edge

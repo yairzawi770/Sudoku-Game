@@ -1,0 +1,267 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7f5;
+  --panel: #ffffff;
+  --ink: #1d2630;
+  --muted: #667481;
+  --line: #cfd8dc;
+  --heavy: #2f3f4a;
+  --accent: #2f7d68;
+  --accent-2: #e9b44c;
+  --danger: #c34b4b;
+  --selected: #dcebe6;
+  --same: #eef5f2;
+  --fixed: #eef1f4;
+  --shadow: 0 18px 40px rgba(29, 38, 48, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(140deg, rgba(47, 125, 104, 0.12), transparent 34%),
+    linear-gradient(315deg, rgba(233, 180, 76, 0.16), transparent 36%),
+    var(--bg);
+  color: var(--ink);
+  font-family: Arial, "Noto Sans Hebrew", sans-serif;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1120px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px;
+  display: grid;
+  place-items: center;
+}
+
+.game-panel {
+  width: min(900px, 100%);
+  background: var(--panel);
+  border: 1px solid rgba(47, 63, 74, 0.12);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.topbar,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  line-height: 1;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(76px, 1fr));
+  gap: 10px;
+}
+
+.stats div {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.stats span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.stats strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.12rem;
+}
+
+.controls {
+  margin: 22px 0;
+}
+
+.level-switch,
+.actions,
+.number-pad {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.level-btn,
+.actions button,
+.number-pad button {
+  min-height: 42px;
+  padding: 0 16px;
+  background: #edf2f0;
+  color: var(--ink);
+}
+
+.level-btn.active,
+.actions button:hover,
+.number-pad button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.board-wrap {
+  display: grid;
+  place-items: center;
+}
+
+.board {
+  width: min(72vw, 520px);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  border: 3px solid var(--heavy);
+  background: var(--heavy);
+}
+
+.cell {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.15rem, 4vw, 2rem);
+  font-weight: 700;
+  text-align: center;
+  border-radius: 0;
+  padding: 0;
+}
+
+.cell:nth-child(3n) {
+  border-left-color: var(--heavy);
+}
+
+.cell:nth-child(n + 19):nth-child(-n + 27),
+.cell:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom-color: var(--heavy);
+}
+
+.cell:nth-child(9n) {
+  border-left-color: var(--line);
+}
+
+.cell.fixed {
+  background: var(--fixed);
+  color: var(--ink);
+}
+
+.cell.selected {
+  background: var(--selected);
+}
+
+.cell.same-number {
+  background: var(--same);
+}
+
+.cell.invalid {
+  color: var(--danger);
+}
+
+.cell:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: -4px;
+}
+
+.number-pad {
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.number-pad button {
+  width: 50px;
+  padding: 0;
+}
+
+.number-pad button[data-number="0"] {
+  width: 88px;
+}
+
+.message {
+  min-height: 26px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 700;
+}
+
+.message.success {
+  color: var(--accent);
+}
+
+.message.error {
+  color: var(--danger);
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    padding: 14px;
+    align-items: start;
+  }
+
+  .game-panel {
+    padding: 16px;
+  }
+
+  .topbar,
+  .controls {
+    align-items: stretch;
+  }
+
+  .stats,
+  .level-switch,
+  .actions {
+    width: 100%;
+  }
+
+  .level-switch,
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .board {
+    width: min(92vw, 520px);
+  }
+
+  .number-pad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .number-pad button,
+  .number-pad button[data-number="0"] {
+    width: auto;
+  }
+}
